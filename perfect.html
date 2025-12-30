@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<!-- saved from url=(0091)file:///C:/Users/win10/Documents/xwechat_files/a29775622_d521/msg/file/2025-12/mark(1).html -->
+<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>他評評量表(三)：科組長評核科任教師</title>
+    <!-- 引入jsPDF用於生成PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+        }
+        
+        body {
+            margin: 20px;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #000;
+            line-height: 1.4;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        h1 {
+            font-size: 22px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        h2 {
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+            font-weight: bold;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        
+        .category-header {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
+        
+        .criteria-cell {
+            text-align: left;
+        }
+        
+        .rating-options {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .rating-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .score-input {
+            width: 20px;
+            height: 20px;
+            margin: 5px 0;
+        }
+        
+        .score-label {
+            font-size: 12px;
+        }
+        
+        .basic-info-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .basic-info-table td {
+            border: 1px solid #333;
+            padding: 10px;
+            height: 40px;
+            vertical-align: middle;
+        }
+        
+        .form-input {
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 5px;
+            margin-left: 5px;
+            min-width: 200px;
+            font-size: 16px;
+            background-color: transparent;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-bottom: 2px solid #4a6fa5;
+        }
+        
+        .remarks {
+            width: 100%;
+            min-height: 100px;
+            border: 1px solid #333;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 16px;
+            resize: vertical;
+        }
+        
+        .remarks:focus {
+            outline: 2px solid #4a6fa5;
+        }
+        
+        .total-score {
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .signature-table {
+            width: 100%;
+            margin-top: 30px;
+        }
+        
+        .signature-table td {
+            border: 1px solid #333;
+            padding: 30px 10px 10px 10px;
+            text-align: center;
+            vertical-align: bottom;
+        }
+        
+        .signature-label {
+            font-weight: bold;
+            position: relative;
+            top: -20px;
+        }
+        
+        .calculate-btn {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 10px 5px 10px 0;
+        }
+        
+        .calculate-btn:hover {
+            background-color: #3a5a80;
+        }
+        
+        .score-result {
+            font-size: 20px;
+            color: #d32f2f;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .category-weight {
+            font-weight: normal;
+            font-size: 14px;
+        }
+        
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .score-input:checked + .score-label {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        
+        .print-btn {
+            background-color: #388e3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 10px 5px 10px 0;
+        }
+        
+        .print-btn:hover {
+            background-color: #2c6b2f;
+        }
+        
+        .pdf-btn {
+            background-color: #2b579a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 10px 5px 10px 0;
+        }
+        
+        .pdf-btn:hover {
+            background-color: #1e3a6e;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        @media print {
+            .calculate-btn, .print-btn, .pdf-btn, .button-container {
+                display: none;
+            }
+            
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 15px;
+            }
+            
+            .form-input {
+                border-bottom: 1px solid #333;
+            }
+        }
+        
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .score-display {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-weight: bold;
+        }
+        
+        .score-5 { color: #388e3c; }
+        .score-4 { color: #7cb342; }
+        .score-3 { color: #fbc02d; }
+        .score-2 { color: #f57c00; }
+        .score-0 { color: #d32f2f; }
+    </style>
+</head>
+<body>
+    <div class="container" id="evaluation-form">
+        <div class="header">
+            <h1>"他評"評量表(三)：科組長評核科任教師</h1>
+        </div>
+        
+        <h2>(一) 基本資料:</h2>
+        <table class="basic-info-table">
+            <tbody><tr>
+                <td width="50%">
+                    <strong>姓名:</strong> 
+                    <input type="text" class="form-input" id="teacher-name" placeholder="請輸入教師姓名">
+                </td>
+                <td width="50%">
+                    <strong>教師職稱:</strong> 
+                    <input type="text" class="form-input" id="teacher-title" placeholder="請輸入教師職稱">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>評核人員:</strong> 
+                    <input type="text" class="form-input" id="evaluator" placeholder="請輸入評核人員姓名">
+                </td>
+                <td>
+                    <strong>評核時段:</strong> 
+                    <input type="text" class="form-input" id="evaluation-period" placeholder="請輸入評核時段">
+                </td>
+            </tr>
+        </tbody></table>
+        
+        <h2>(二) 評核情況:</h2>
+        <table id="rating-table">
+            <thead>
+                <tr>
+                    <th rowspan="2" width="25%">評核範疇</th>
+                    <th rowspan="2" width="45%">評核準則</th>
+                    <th colspan="5">評分</th>
+                </tr>
+                <tr>
+                    <th>優<br>5</th>
+                    <th>良<br>4</th>
+                    <th>一般<br>3</th>
+                    <th>待改善<br>2</th>
+                    <th>不合格<br>0</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 範疇一 -->
+                <tr>
+                    <td rowspan="2" class="category-header">
+                        一、課堂教學能力<br>
+                        <span class="category-weight">10%×3=30%</span>
+                    </td>
+                    <td class="criteria-cell">- 採用多元化教學方法，培養學生能力</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria1" class="score-input" value="5" data-category="1" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria1" class="score-input" value="4" data-category="1" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria1" class="score-input" value="3" data-category="1" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria1" class="score-input" value="2" data-category="1" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria1" class="score-input" value="0" data-category="1" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+                <tr>
+                    <td class="criteria-cell">- 開發或善用教學資源，促進課程與教學的發展與優化</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria2" class="score-input" value="5" data-category="1" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria2" class="score-input" value="4" data-category="1" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria2" class="score-input" value="3" data-category="1" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria2" class="score-input" value="2" data-category="1" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria2" class="score-input" value="0" data-category="1" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+                
+                <!-- 範疇二 -->
+                <tr>
+                    <td rowspan="3" class="category-header">
+                        二、教學任務執行<br>
+                        <span class="category-weight">15%×2=30%</span>
+                    </td>
+                    <td class="criteria-cell">- 按時完成教學進度</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria3" class="score-input" value="5" data-category="2" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria3" class="score-input" value="4" data-category="2" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria3" class="score-input" value="3" data-category="2" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria3" class="score-input" value="2" data-category="2" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria3" class="score-input" value="0" data-category="2" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+                <tr>
+                    <td class="criteria-cell">- 按時完成出卷工作，且較少出錯</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria4" class="score-input" value="5" data-category="2" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria4" class="score-input" value="4" data-category="2" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria4" class="score-input" value="3" data-category="2" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria4" class="score-input" value="2" data-category="2" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria4" class="score-input" value="0" data-category="2" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+                <tr>
+                    <td class="criteria-cell">- 落實作業與評核規定</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria5" class="score-input" value="5" data-category="2" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria5" class="score-input" value="4" data-category="2" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria5" class="score-input" value="3" data-category="2" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria5" class="score-input" value="2" data-category="2" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria5" class="score-input" value="0" data-category="2" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+                
+                <!-- 範疇三 -->
+                <tr>
+                    <td rowspan="2" class="category-header">
+                        三、專業成長與協作<br>
+                        <span class="category-weight">10%</span>
+                    </td>
+                    <td class="criteria-cell">- 主動尋求回饋，改進教學方法</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria6" class="score-input" value="5" data-category="3" data-weight="5"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria6" class="score-input" value="4" data-category="3" data-weight="5"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria6" class="score-input" value="3" data-category="3" data-weight="5"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria6" class="score-input" value="2" data-category="3" data-weight="5"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria6" class="score-input" value="0" data-category="3" data-weight="5"><label class="score-label">0</label></div></td>
+                </tr>
+                <tr>
+                    <td class="criteria-cell">- 樂於分享教學經驗或資源</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria7" class="score-input" value="5" data-category="3" data-weight="5"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria7" class="score-input" value="4" data-category="3" data-weight="5"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria7" class="score-input" value="3" data-category="3" data-weight="5"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria7" class="score-input" value="2" data-category="3" data-weight="5"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria7" class="score-input" value="0" data-category="3" data-weight="5"><label class="score-label">0</label></div></td>
+                </tr>
+                
+                <!-- 範疇四 -->
+                <tr>
+                    <td rowspan="3" class="category-header">
+                        四、合作關係<br>
+                        <span class="category-weight">15%×2=30%</span>
+                    </td>
+                    <td class="criteria-cell">- 適當處理人際關係，建立合作關係</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria8" class="score-input" value="5" data-category="4" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria8" class="score-input" value="4" data-category="4" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria8" class="score-input" value="3" data-category="4" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria8" class="score-input" value="2" data-category="4" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria8" class="score-input" value="0" data-category="4" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+                <tr>
+                    <td class="criteria-cell">- 友善對待各方人員，處事得體</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria9" class="score-input" value="5" data-category="4" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria9" class="score-input" value="4" data-category="4" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria9" class="score-input" value="3" data-category="4" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria9" class="score-input" value="2" data-category="4" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria9" class="score-input" value="0" data-category="4" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+                <tr>
+                    <td class="criteria-cell">- 積極參與團隊合作，富有責任感</td>
+                    <td><div class="rating-option"><input type="radio" name="criteria10" class="score-input" value="5" data-category="4" data-weight="10"><label class="score-label">5</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria10" class="score-input" value="4" data-category="4" data-weight="10"><label class="score-label">4</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria10" class="score-input" value="3" data-category="4" data-weight="10"><label class="score-label">3</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria10" class="score-input" value="2" data-category="4" data-weight="10"><label class="score-label">2</label></div></td>
+                    <td><div class="rating-option"><input type="radio" name="criteria10" class="score-input" value="0" data-category="4" data-weight="10"><label class="score-label">0</label></div></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        
+        
+        <h2>(三) 備註:</h2>
+        <textarea class="remarks" id="remarks" placeholder="請在此輸入備註..."></textarea>
+        
+        <h2>(四) 本項目總得分:</h2>
+        <div class="total-score">
+            <div class="button-container">
+                <button class="calculate-btn" onclick="calculateTotalScore()">計算總分</button>
+                <button class="print-btn" onclick="window.print()">列印評量表</button>
+                <button class="pdf-btn" onclick="generatePDF()">導出PDF文檔</button>
+            </div>
+            <span>總分: <span id="total-score-display" class="score-result">0</span> / 100</span>
+        </div>
+        
+        <div id="message" class="message"></div>
+        
+        <h2>*報告內容確認:</h2>
+        <table class="signature-table">
+            <tbody><tr>
+                <td width="50%">
+                    <div class="signature-label" style="
+    height: 120px;
+">教學人員簽署</div>
+                </td>
+                <td width="50%">
+                    <div class="signature-label" style="
+    height: 120px;
+">評核人員 / 教學評核委員會人員簽署</div>
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
+
+    <script>
+        // 初始化變數
+        let totalScore = 0;
+        let scoreData = {};
+        
+        // 計算總分函數
+        function calculateTotalScore() {
+            totalScore = 0;
+            scoreData = {};
+            
+            // 收集所有已選中的評分
+            const selectedScores = document.querySelectorAll('.score-input:checked');
+            
+            if (selectedScores.length === 0) {
+                showMessage("請至少選擇一個評分項目", "error");
+                return;
+            }
+            
+            // 計算每個範疇的得分
+            let categoryScores = {
+                1: { weight: 30, scores: [] }, // 範疇一：30%
+                2: { weight: 30, scores: [] }, // 範疇二：30%
+                3: { weight: 10, scores: [] }, // 範疇三：10%
+                4: { weight: 30, scores: [] }  // 範疇四：30%
+            };
+            
+            // 將每個評分分配到對應的範疇
+            selectedScores.forEach(input => {
+                const category = input.getAttribute('data-category');
+                const score = parseInt(input.value);
+                const criteriaNumber = input.name.replace('criteria', '');
+                
+                // 儲存分數數據
+                scoreData[criteriaNumber] = {
+                    score: score,
+                    category: category
+                };
+                
+                categoryScores[category].scores.push(score);
+            });
+            
+            // 計算每個範疇的加權分數
+            for (const category in categoryScores) {
+                const categoryData = categoryScores[category];
+                const scores = categoryData.scores;
+                
+                if (scores.length > 0) {
+                    // 計算該範疇的平均分
+                    const sum = scores.reduce((a, b) => a + b, 0);
+                    const average = sum / scores.length;
+                    
+                    // 將平均分轉換為百分比分數（滿分5分）
+                    const percentage = average / 5;
+                    
+                    // 乘以範疇權重
+                    const categoryWeightedScore = percentage * categoryData.weight;
+                    
+                    totalScore += categoryWeightedScore;
+                }
+            }
+            
+            // 四捨五入到小數點後一位
+            totalScore = Math.round(totalScore * 10) / 10;
+            
+            // 顯示總分
+            document.getElementById('total-score-display').textContent = totalScore;
+            
+            // 根據分數範圍給出建議
+            let suggestion = "";
+            if (totalScore >= 90) {
+                suggestion = "表現優異，請繼續保持！";
+            } else if (totalScore >= 80) {
+                suggestion = "表現良好，仍有進步空間。";
+            } else if (totalScore >= 70) {
+                suggestion = "表現一般，建議針對弱項加強。";
+            } else if (totalScore >= 60) {
+                suggestion = "有待改善，建議制定具體改進計劃。";
+            } else {
+                suggestion = "需要立即改進，建議與科組長討論具體改善措施。";
+            }
+            
+            showMessage(`總分計算完成：${totalScore}分。${suggestion}`, "success");
+        }
+        
+        // 生成PDF文檔函數
+        function generatePDF() {
+            // 先計算總分（如果尚未計算）
+            if (totalScore === 0) {
+                calculateTotalScore();
+                if (totalScore === 0) {
+                    return; // 如果仍然為0，則返回
+                }
+            }
+            
+            // 顯示生成訊息
+            showMessage("正在生成PDF文檔，請稍候...", "success");
+            
+            // 獲取表單數據
+            const teacherName = document.getElementById('teacher-name').value || '未填寫';
+            
+            // 使用html2canvas將表單轉換為圖片
+            html2canvas(document.getElementById('evaluation-form'), {
+                scale: 2, // 提高解析度
+                useCORS: true,
+                logging: false,
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                // 創建PDF
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                // 計算圖片在PDF中的尺寸
+                const imgWidth = 210; // A4寬度
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                // 添加圖片到PDF
+                const imgData = canvas.toDataURL('image/png');
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                
+                // 生成檔案名稱
+                const fileName = `教師評核表_${teacherName}_${new Date().toISOString().slice(0,10)}.pdf`;
+                
+                // 下載PDF
+                pdf.save(fileName);
+                
+                showMessage(`PDF文檔「${fileName}」已成功生成並下載！`, "success");
+            }).catch(error => {
+                console.error('生成PDF時出錯:', error);
+                showMessage("生成PDF文檔時出錯，請重試。", "error");
+            });
+        }
+        
+        // 顯示訊息函數
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            // 3秒後自動隱藏訊息
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 檢查是否已引入必要的庫
+            if (typeof html2canvas === 'undefined') {
+                console.warn('html2canvas庫未正確加載，PDF導出功能可能無法使用。');
+                showMessage("PDF導出功能初始化失敗，請刷新頁面後重試。", "error");
+            }
+            
+            if (typeof window.jspdf === 'undefined') {
+                console.warn('jsPDF庫未正確加載，PDF導出功能可能無法使用。');
+                showMessage("PDF導出功能初始化失敗，請刷新頁面後重試。", "error");
+            }
+        });
+    </script>
+
+</body></html>
